@@ -1,0 +1,73 @@
+﻿{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <span class="badge">{{ project_code }} • ENGINEERING DATA ANALYTICS</span>
+    <h1>{{ project_title }}</h1>
+    <p class="muted">Filtered Slice: <strong>{{ filter_desc }}</strong> (20,000 raw records → 3,257 filtered → {{ metrics.total_comp or 0 }} Rice vs. Maize records)</p>
+    <div style="margin-top: 1rem;">
+      <a class="btn" href="{{ url_for('analytics') }}">Explore Charts & Animation →</a>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat">
+        <div class="label">Rice Samples (Filtered)</div>
+        <div class="val">{{ metrics.rice_count or 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Maize Samples (Filtered)</div>
+        <div class="val">{{ metrics.maize_count or 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Mean N:P (Rice vs. Maize)</div>
+        <div class="val">{{ metrics.rice_np_mean or 0 }} / {{ metrics.maize_np_mean or 0 }}</div>
+      </div>
+      <div class="stat">
+        <div class="label">Mean N:K (Rice vs. Maize)</div>
+        <div class="val">{{ metrics.rice_nk_mean or 0 }} / {{ metrics.maize_nk_mean or 0 }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Nutrient & Synergy Ratio Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Count</th>
+          <th>Mean N</th>
+          <th>Mean P</th>
+          <th>Mean K</th>
+          <th>Mean N:P</th>
+          <th>Mean N:K</th>
+          <th>Mean P:K</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in summary_rows %}
+          <tr>
+            <td><strong>{{ row.crop }}</strong></td>
+            <td>{{ row.count }}</td>
+            <td>{{ row.n_mean }}</td>
+            <td>{{ row.p_mean }}</td>
+            <td>{{ row.k_mean }}</td>
+            <td>{{ row.np_mean }}</td>
+            <td>{{ row.nk_mean }}</td>
+            <td>{{ row.pk_mean }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Mean NPK Ratios</h2>
+      <img class="chart-img" src="{{ url_for('output_files', filename='static/npk_ratios_comparison.png') }}" alt="NPK Ratios Comparison">
+    </div>
+    <div class="card">
+      <h2>N vs. K Distribution</h2>
+      <img class="chart-img" src="{{ url_for('output_files', filename='static/n_vs_k_scatter.png') }}" alt="Nitrogen vs Potassium Scatter">
+    </div>
+  </div>
+{% endblock %}

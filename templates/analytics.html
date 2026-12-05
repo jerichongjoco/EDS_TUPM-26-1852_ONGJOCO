@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+{% block title %}Visual Analytics | {{ project_code }}{% endblock %}
+{% block content %}
+  <div class="card">
+    <span class="badge">{{ project_code }} • VISUALIZATION SUITE</span>
+    <h1>NPK Synergy Visual Analytics</h1>
+    <p class="muted">Comparing <strong>Rice</strong> and <strong>Maize</strong> on <strong>Loamy</strong> and <strong>Clay</strong> soils (pH 5.5–7.5).</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Mean Synergy Ratios (N:P, N:K, P:K)</h2>
+      <img class="chart-img" src="{{ url_for('output_files', filename='static/npk_ratios_comparison.png') }}" alt="Mean NPK Ratios">
+    </div>
+    <div class="card">
+      <h2>Nitrogen vs. Potassium Scatter</h2>
+      <img class="chart-img" src="{{ url_for('output_files', filename='static/n_vs_k_scatter.png') }}" alt="N vs K Scatter">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Interactive N:K Ratio Boxplot</h2>
+    {{ boxplot_fragment | safe }}
+  </div>
+
+  <div class="card">
+    <h2>Cumulative Mean N:P Convergence (Animated)</h2>
+    <img class="chart-img" src="{{ url_for('output_files', filename='animations/np_synergy_convergence.gif') }}" alt="N:P Convergence Animation" style="max-width: 760px;">
+  </div>
+{% endblock %}

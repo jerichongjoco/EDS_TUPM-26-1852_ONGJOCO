@@ -1,0 +1,28 @@
+﻿{% extends "base.html" %}
+
+{% block title %}Student Portal | AGR-03 NPK Lab{% endblock %}
+
+{% block content %}
+<div class="card">
+  <span class="badge">PORTAL DIRECTORY</span>
+  <h2>Student List</h2>
+  <p class="muted" style="margin-bottom: 1rem;">Total Students: <strong>{{ students|length }}</strong></p>
+
+  <form method="POST" action="{{ url_for('add_student') }}" class="form-inline">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Add Student</button>
+  </form>
+
+  <ul class="item-list">
+    {% for student in students %}
+    <li>
+      <span><strong>{{ student.full_name }}</strong> <span class="muted">({{ student.email }})</span></span>
+      <a class="del-link" href="{{ url_for('delete_student', id=student.id) }}">Delete</a>
+    </li>
+    {% else %}
+    <li><span class="muted">No student records yet. Add one above.</span></li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

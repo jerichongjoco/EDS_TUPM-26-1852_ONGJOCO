@@ -1,0 +1,34 @@
+﻿{% extends "base.html" %}
+
+{% block title %}About | AGR-03 NPK Lab{% endblock %}
+
+{% block content %}
+<div class="card">
+  <span class="badge">AGR-03 • PROJECT OVERVIEW</span>
+  <h1>About This Project</h1>
+  <p class="muted">
+    This web application presents <strong>AGR-03: NPK Synergy Ratios</strong> using <code>sensor_crop_dataset.csv</code> (20,000 rows),
+    filtered to <strong>Loamy</strong> and <strong>Clay</strong> soils within <strong>pH 5.5–7.5</strong> to compare nutrient balance
+    between <strong>Rice</strong> and <strong>Maize</strong>.
+  </p>
+
+  <div class="grid-4">
+    <div class="stat">
+      <div class="label">Project Code</div>
+      <div class="val">AGR-03</div>
+    </div>
+    <div class="stat">
+      <div class="label">Student ID</div>
+      <div class="val">TUPM-26-1852</div>
+    </div>
+    <div class="stat">
+      <div class="label">Soil & pH Filter</div>
+      <div class="val">Loamy/Clay • 5.5–7.5</div>
+    </div>
+    <div class="stat">
+      <div class="label">Comparison Crops</div>
+      <div class="val">Rice vs. Maize</div>
+    </div>
+  </div>
+</div>
+{% endblock %}
